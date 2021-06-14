@@ -14,10 +14,11 @@ XX SCREENSHOT XX
 ## Step 1: Set up your annotations
 
 ### Documents:
-    * Add a json file with your documents to annotate under potato-master/potato/data/. Each element should correspond to one document and have three attributes:
-        - **"id":** unique identifier for the document; if you’re calling this field something other than "id", specify that under `item_properties > id_key` in the `config_single.yaml` file
-        - **"text":** document’s text, used in annotation; if you’re calling this field something other than "text", specify that under `item_properties > text_key` in the `config_single.yaml` file
+
+* Add a json file with your documents to annotate under potato-master/potato/data/. Each element should correspond to one document and have three attributes:
+    - **"id":** unique identifier for the document; if you’re calling this field something other than "id", specify that under `item_properties > id_key` in the `config_single.yaml` file
+    - **"text":** document’s text, used in annotation; if you’re calling this field something other than "text", specify that under `item_properties > text_key` in the `config_single.yaml` file
         XX SCREENSHOT XX
-        - **"annotations": []** (an empty list); don’t change this
-    * If you have these in a spreadsheet, you can use the python script below to turn this into a json file. And here’s a sample document (see the narratives_for_annotation.json file for longer list): XX SCREENSHOT XX
-    * You can add multiple json files, if XX
+    - **"annotations": []** (an empty list); don’t change this
+* If you have these in a spreadsheet, you can use the python script below to turn this into a json file. And here’s a sample document (see the narratives_for_annotation.json file for longer list): XX SCREENSHOT XX
+* You can add multiple json files, if XX
