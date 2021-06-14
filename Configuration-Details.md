@@ -41,5 +41,53 @@ with open(data_file, 'a') as outfile:
 | --- | --- | --- |
 | users | (list, dict) | first and last names of annotators who can access the file (including yourself) + assign each person a unique id -- note that one can only access your annotation task by entering one of the names on this list, so be sure to add anyone whom you want to give access. Sample: XX |
 | data_files | (list, char) | filenames containing the documents to annotate (this is the file you created in the prior step). Sample: XX |
+| item_properties | (dict) | Specify what you called the document unique identifier and text in the json annotation file; default is “id” and “text,” respectively. Sample: XX |
+
+
 
 ##
+
+````
+    "annotation_schemes": [
+        {
+            "annotation_type": "multiselect",             #annotators can select one or more of the following options
+            "name": "Dimension 1",                        #value displayed to annotator as the question header
+            "labels": [
+
+                { "name": "Option 1",                     #value displayed to annotator for this option
+                  "tooltip": "option 1 help text",        #plain text tooltip on hover
+                  "key_value": '1'                        #if the annotator presses 1, this option will be selected
+                },
+                { "name": "Option 2",
+                  "tooltip_html": "tooltips/opt2.html",   #rich text tooltip on hover, specified in opt2.html file
+                  "key_value": '2'
+                },
+                { "name": "None",
+                  "tooltip": "This is not a good text sample or nothing applies here",
+                  "exclude_other": "True",                #this label will be used exclusively with other labels
+                  "key_value": 'None'                     #shortkey is disallowed for this category
+                }
+            ]
+
+        },
+
+        {
+            "annotation_type": "multiselect",
+            "single_select":"True",                       #annotators can select only one of following options  
+            "name": "Dimension 2",
+            "labels": [
+                {
+                   "name": "Option 3",
+                   "tooltip": "option 1 help text",
+                   "key_value": '3'
+                },
+                {
+                  "name": "Option 4",
+                  "tooltip": "option 2 help text",
+                   "key_value": '4'
+                }
+            ]
+
+        }
+    ],
+````
