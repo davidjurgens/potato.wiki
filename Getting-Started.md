@@ -20,7 +20,7 @@ XX SCREENSHOT XX
     - **"text":** document’s text, used in annotation; if you’re calling this field something other than "text", specify that under `item_properties > text_key` in the `config_single.yaml` file
         XX SCREENSHOT XX
     - **"annotations": []** (an empty list); don’t change this
-* If you have these in a spreadsheet, you can use this sample python [script](https://github.com/davidjurgens/potato/wiki/Annotation-Scheme/#script-put-documents-from-spreadsheet-into-json) to turn this into a json file. And here’s a sample document (see the narratives_for_annotation.json file for longer list): XX SCREENSHOT XX
+* If you have these in a spreadsheet, you can use this sample python [script](https://github.com/davidjurgens/potato/wiki/Configuration-Details#script-put-documents-from-spreadsheet-into-json) to turn this into a json file. And here’s a sample document (see the narratives_for_annotation.json file for longer list): XX SCREENSHOT XX
 * You can add multiple json files, if XX
 
 ### HTML Templates:
