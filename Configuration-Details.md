@@ -47,8 +47,7 @@ with open(data_file, 'a') as outfile:
 |site_file | (char) |_Coming soon_|
 |site_dir | (char) |_Coming soon_|
 |annotation_task_name | (char) |_Coming soon_|
-|alert_time_each_instance | (int) | After this number of seconds on a document, the page will pop up an alert to annotators. You can think of this as a way to ensure that annotators aren’t unintentionally spending too much time per document.
-If you want to disable this feature, enter XX|
+|alert_time_each_instance | (int) | After this number of seconds on a document, the page will pop up an alert to annotators. You can think of this as a way to ensure that annotators aren’t unintentionally spending too much time per document. If you want to disable this feature, enter XX.|
 |annotation_schemes | (list, dict) | See table below for format
 |annotation_codebook_url | (url) | A link to an external URL (e.g., a Google Doc) that contains the details of the annotation codebook or other supplementary materials for the task. Annotators will be able to access this link from the task page. |
 |keyword_highlights_file | (char) | .csv file with the following format: XX |
