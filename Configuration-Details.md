@@ -33,3 +33,13 @@ with open(data_file, 'a') as outfile:
          json.dump(item, outfile)
          outfile.write('\n')
 ````
+
+
+## config_single.yaml Elements
+
+| Element | Type | Description |
+| --- | --- | --- |
+| users | (list, dict) | first and last names of annotators who can access the file (including yourself) + assign each person a unique id -- note that one can only access your annotation task by entering one of the names on this list, so be sure to add anyone whom you want to give access. Sample: XX |
+| data_files | (list, char) | filenames containing the documents to annotate (this is the file you created in the prior step). Sample: XX |
+
+##
