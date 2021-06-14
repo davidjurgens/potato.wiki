@@ -11,7 +11,7 @@ XX SCREENSHOT XX
             - Copy folder from your laptop to the servers: `scp -r current_path_to_folder/potato-master/ uniqname@server_name.si.umich.edu:desired_path_to_folder/`
 
 
-##Step 1: Set up your annotations
+## Step 1: Set up your annotations
 
 * Documents:
     - Add a json file with your documents to annotate under potato-master/potato/data/. Each element should correspond to one document and have three attributes:
