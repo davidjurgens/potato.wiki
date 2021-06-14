@@ -30,9 +30,11 @@ _Coming soon!_
 
 * Open and edit the `potato-master/config/config_single.yaml` (I was able to do this using a simple text editor). 
     - Note: If you want to copy/rename the `config_single.yaml` file, that’s fine. It’s highlighted everywhere it gets used, so just update the filename in future commands. 
-* Things you’ll need to update (see table below for details):
+* Things you’ll need to update (see XX table XX for details):
     - Add **names of the annotators** who can access your annotation task (modify users element)
     - Specify the json file with the **documents** to be annotated, from [prior step](#documents) (modify _data_files_ and _item_properties_ elements)
     - Specify the **html templates and settings** to use in the GUI, from [prior step](#html-templates) (modify _html_template_, _header_file_, _site_file_, _site_dir_, _annotation_task_name_, and _alert_time_each_instance elements_)
     - Specify the **codes and keywords** annotators should apply to the data, along with any restrictions on their use (modify _annotation_schemes_, _keyword_highlights_file_, and _annotation_codebook_url_ elements)
     - Specify where to store **outputs** (modify _user_state_dir_ and _server_name_ elements)
+
+
