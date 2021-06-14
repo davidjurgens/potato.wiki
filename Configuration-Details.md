@@ -42,11 +42,22 @@ with open(data_file, 'a') as outfile:
 | users | (list, dict) | first and last names of annotators who can access the file (including yourself) + assign each person a unique id -- note that one can only access your annotation task by entering one of the names on this list, so be sure to add anyone whom you want to give access. Sample: XX |
 | data_files | (list, char) | filenames containing the documents to annotate (this is the file you created in the prior step). Sample: XX |
 | item_properties | (dict) | Specify what you called the document unique identifier and text in the json annotation file; default is “id” and “text,” respectively. Sample: XX |
-|html_template |(char)|Coming soon|
-|header_file |(char) |Coming soon|
-|site_file |(char) |Coming soon|
-|site_dir |(char) |Coming soon|
-|annotation_task_name |(char) |_Coming soon_|
+|html_template | (char) |_Coming soon_|
+|header_file | (char) |_Coming soon_|
+|site_file | (char) |_Coming soon_|
+|site_dir | (char) |_Coming soon_|
+|annotation_task_name | (char) |_Coming soon_|
+|alert_time_each_instance | (int) | After this number of seconds on a document, the page will pop up an alert to annotators. You can think of this as a way to ensure that annotators aren’t unintentionally spending too much time per document.
+If you want to disable this feature, enter XX|
+|annotation_schemes | (list, dict) | See table below for format
+|annotation_codebook_url | (url) | A link to an external URL (e.g., a Google Doc) that contains the details of the annotation codebook or other supplementary materials for the task. Annotators will be able to access this link from the task page. |
+|keyword_highlights_file | (char) | .csv file with the following format: XX |
+|user_state_dir | | |
+|server_name | | |
+|port | | |
+|output_dir | | |
+|state_update_rate | | |
+
 
 
 
