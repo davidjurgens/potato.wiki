@@ -42,12 +42,11 @@ _Coming soon!_
     - On your laptop: `http://localhost:8000`
     - On the servers: `http://curry.si.umich.edu:8000`
          - Note: You’ll need to be connected to UM’s VPN in order to access potato on the servers. However, the benefit of running the task from the server is that anyone on the UM VPN should be able to access this URL and, if you’ve added their name to the users list, contribute to the annotations. This is useful if you have multiple annotators.
-* Enter your first and last name on the first page, when prompted. Remember, only the names you specified in the config_single.yaml file will take you to the next page. 
+* Enter your first and last name on the first page, when prompted. Remember, only the names you specified in the `config_single.yaml` file will take you to the next page. 
+* XX Coming Soon: list of features, output format
 
-## Coming Soon: list of features, output format
-
-Step 4: End the Session
-Once you’re done with the annotations, you can kill the screen, which will kill potato. This is necessary to release the port you were using.
-Open terminal and login to the server if you are running potato there
-Type screen -X -S name_of_screen kill
-If you’ve forgotten the screen name from launching potato, you can type screen -x to see a list of screens you have running.
+## Step 4: End the Session
+* Once you’re done with the annotations, you can kill the screen, which will kill potato. This is necessary to release the port you were using.
+    - Open terminal and login to the server if you are running potato there
+    - Type `screen -X -S name_of_screen kill`
+         - If you’ve forgotten the screen name from launching potato, you can type `screen -x` to see a list of screens you have running.
