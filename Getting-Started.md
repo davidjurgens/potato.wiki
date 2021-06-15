@@ -10,7 +10,6 @@ XX SCREENSHOT XX
             - Copy folder: `cp -r current_path_to_folder/potato-master/ desired_path_to_folder/`
             - Copy folder from your laptop to the servers: `scp -r current_path_to_folder/potato-master/ uniqname@server_name.si.umich.edu:desired_path_to_folder/`
 
-
 ## Step 1: Set up your annotations
 
 ### Documents:
@@ -36,6 +35,41 @@ _Coming soon!_
     - Specify the **html templates and settings** to use in the GUI, from [prior step](#html-templates) (modify _html_template_, _header_file_, _site_file_, _site_dir_, _annotation_task_name_, and _alert_time_each_instance elements_)
     - Specify the **codes and keywords** annotators should apply to the data, along with any restrictions on their use (modify _annotation_schemes_, _keyword_highlights_file_, and _annotation_codebook_url_ elements)
     - Specify where to store **outputs** (modify _user_state_dir_ and _server_name_ elements)
+
+## Step 2: Launch Potato
+* If you want to run potato on the Blablablab servers, connect to UM’s VPN and login to the server you’re using (I’ll assume curry). See Getting Started in the Blablablab handbook for details.
+    - If you start potato on the servers, all of your annotators will need to be connected to UM’s VPN in order to access your annotation task. 
+    - However, the benefit of running the task from the server is that anyone on the UM VPN should be able to access it via the same URL. This is useful if you have multiple annotators.
+    - Note: You can also do this on your own personal computer, in which case you don’t need the VPN; however, you’ll only be able to access the annotations from that laptop.
+* Start a new screen, using terminal:
+    - Open terminal, login to the server if needed, and type `screen`
+    - It may have you read through some terms - press space a few times until you land on an empty page
+    - Note: this ensures that you will be able to continue to access the annotation url for as long as you want
+* Kick off a session for your annotations, using terminal:
+    - Change directory so you’re in the potato-master folder (wherever you put it when downloading): `cd path_to_folder/potato-master/` 
+    - Launch potato: `python3 potato/flask_server.py config/config_single.yaml`
+        - Soon changing to: `python -m potato config/config_single.yaml`
+    - Possible errors and what to do:
+        - `Error: ModuleNotFoundError: No module named lib_name'`
+            - Cause: generally these are python libraries that haven’t been installed on your machine yet
+            - Solution: if you have sufficient permissions on your laptop, install the library by typing in terminal pip install lib_name or pip3 install lib_name
+        - `Error: OSError: [Errno 98] Address already in use`
+            - Cause: this is generally because the port potato is trying to attach to (8000 by default) is already in use
+            - Solution: specify which port to use in your command to launch potato: `python3 potato/flask_server.py config/config_single.yaml -- port 8000`
+                - You can change from 8000 to something else
+                - You may need to try a few port numbers before you find one that’s free; try larger numbers first, since the system usually allocates ports from smallest to largest
+                - Towards the bottom of the output, it will give you the port potato is on - in this case, 8000.
+* On any laptop, open your preferred browser (e.g., Chrome) and connect to this port by navigating to the appropriate URL. 
+    - On your laptop: `http://localhost:8000`
+    - On the servers: `http://curry.si.umich.edu:8000`
+        - Note: You’ll need to be connected to UM’s VPN in order to access potato on the servers. However, the benefit of running the task from the server is that anyone on the UM VPN should be able to access this URL and, if you’ve added their name to the users list, contribute to the annotations. This is useful if you have multiple annotators.
+* Keep your annotation task alive by detaching from the screen by clicking `Ctrl + a then d`. The annotation tool will remain alive (meaning you can return to it via the URL in the prior bullet) as long as the server is running and you haven’t killed the screen.
+    - Note: when you detach, it’ll show you the name of the screen — which you’ll use to reconnect to the screen in the future. 
+    - You shouldn’t ever need to return to the screen to keep using potato. However, if you want to reopen the screen, login to the server and type `screen -r name_of_screen`
+    - If you’ve forgotten the screen name from the prior step, you can type `screen -x` to see a list of screens you have running.
+
+
+
 
 ## Step 3: Annotate Data
 * On any laptop, open your preferred browser (e.g., Chrome) navigate to the URL from the prior step. 
