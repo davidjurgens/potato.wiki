@@ -69,7 +69,18 @@ with open(data_file, 'a') as outfile:
 |annotation_type | (char) | Options: * “multiselect”|
 |single_select | bool | Options:* “True”: * “False”: If unspecified, default is “False”|
 |video_as_label | | _Coming soon_|
-|name| | |
+|name| char | |
+|labels| list (dict) | |
+
+Labels 
+
+| Element | Type | Description |
+| --- | --- | --- |
+|name | char | |
+|tooltip | char | |
+|tooltip_html | char (filepath) | |
+|key_value | char | |
+|exclude_other | bool | Options: *“True”:  * “False”: If unspecified, default is “False” |
 
 
 ### Example:
