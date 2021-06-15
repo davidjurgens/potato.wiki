@@ -66,9 +66,10 @@ with open(data_file, 'a') as outfile:
 | --- | --- | --- |
 | users | (list, dict) | first and last names of annotators who can access the file (including yourself) + assign each person a unique id -- note that one can only access your annotation task by entering one of the names on this list, so be sure to add anyone whom you want to give access. Sample: `` test`` |
 | --- |
-|annotation_type | (char) | Options: * “multiselect”|
+|annotation_type | (char) | Options: * "multiselect" * "radio" * "text" |
 |single_select | bool | Options:* “True”: * “False”: If unspecified, default is “False”|
 |video_as_label | | _Coming soon_|
+|videopath | char (filepath) | _Coming soon_|
 |name| char | |
 |labels| list (dict) | |
 
@@ -99,6 +100,12 @@ Labels
                   "tooltip_html": "tooltips/opt2.html",   #rich text tooltip on hover, specified in opt2.html file
                   "key_value": '2'
                 },
+                { "name": "Option 3",
+                  "tooltip": "option 3 help text",
+                  "video_as_label": "True"                 #for option 3, display a video instead of the label text
+                  "videopath": "videos/d1l3_video.mp4"     #video is stored in a folder called "videos" inside the potato-master folder
+                  "key_value": '3'
+                },
                 { "name": "None",
                   "tooltip": "This is not a good text sample or nothing applies here",
                   "exclude_other": "True",                #this label will be used exclusively with other labels
@@ -107,21 +114,20 @@ Labels
             ]
 
         },
-
         {
             "annotation_type": "multiselect",
             "single_select":"True",                       #annotators can select only one of following options  
             "name": "Dimension 2",
             "labels": [
                 {
-                   "name": "Option 3",
-                   "tooltip": "option 1 help text",
-                   "key_value": '3'
+                   "name": "Option a",
+                   "tooltip": "option a help text",
+                   "key_value": 'a'
                 },
                 {
-                  "name": "Option 4",
-                  "tooltip": "option 2 help text",
-                   "key_value": '4'
+                  "name": "Option b",
+                  "tooltip": "option b help text",
+                   "key_value": 'b'
                 }
             ]
 
