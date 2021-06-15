@@ -34,6 +34,8 @@ with open(data_file, 'a') as outfile:
          outfile.write('\n')
 ````
 
+## Sample Annotation JSON
+_Coming soon_
 
 ## config_single.yaml Elements
 
