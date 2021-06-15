@@ -64,12 +64,8 @@ with open(data_file, 'a') as outfile:
 
 | Element | Type | Description |
 | --- | --- | --- |
-| users | (list, dict) | first and last names of annotators who can access the file (including yourself) + assign each person a unique id -- note that one can only access your annotation task by entering one of the names on this list, so be sure to add anyone whom you want to give access. Sample: `` test`` |
-| --- |
-|annotation_type | (char) | Options: * "multiselect" * "radio" * "text" |
+|annotation_type | char | Options: * "multiselect" * "radio" * "text" |
 |single_select | bool | Options:* “True”: * “False”: If unspecified, default is “False”|
-|video_as_label | | _Coming soon_|
-|videopath | char (filepath) | _Coming soon_|
 |name| char | |
 |labels| list (dict) | |
 
@@ -80,6 +76,8 @@ Labels
 |name | char | |
 |tooltip | char | |
 |tooltip_html | char (filepath) | |
+|video_as_label | | _Coming soon_|
+|videopath | char (filepath) | _Coming soon_|
 |key_value | char | |
 |exclude_other | bool | Options: *“True”:  * “False”: If unspecified, default is “False” |
 
@@ -102,7 +100,7 @@ Labels
                 },
                 { "name": "Option 3",
                   "tooltip": "option 3 help text",
-                  "video_as_label": "True"                 #for option 3, display a video instead of the label text
+                  "video_as_label": "True"                 #for option 3, display a video in addition to the label text and tooltip
                   "videopath": "videos/d1l3_video.mp4"     #video is stored in a folder called "videos" inside the potato-master folder
                   "key_value": '3'
                 },
