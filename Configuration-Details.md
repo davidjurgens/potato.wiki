@@ -67,8 +67,7 @@ with open(data_file, 'a') as outfile:
 | users | (list, dict) | first and last names of annotators who can access the file (including yourself) + assign each person a unique id -- note that one can only access your annotation task by entering one of the names on this list, so be sure to add anyone whom you want to give access. Sample: `` test`` |
 | --- |
 |annotation_type | (char) | Options: * “multiselect”|
-|single_select | bool | Options:* “True”: * “False”: 
-If unspecified, default is “False”|
+|single_select | bool | Options:* “True”: * “False”: If unspecified, default is “False”|
 |video_as_label | | _Coming soon_|
 |name| | |
 
