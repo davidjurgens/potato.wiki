@@ -29,7 +29,7 @@ _Coming soon!_
 
 * Open and edit the `potato-master/config/config_single.yaml` (I was able to do this using a simple text editor). 
     - Note: If you want to copy/rename the `config_single.yaml` file, that’s fine. It’s highlighted everywhere it gets used, so just update the filename in future commands. 
-* Things you’ll need to update (see XX table XX for details):
+* Things you’ll need to update (see [table](https://github.com/davidjurgens/potato/wiki/Configuration-Details#config_singleyaml-elements) for details):
     - Add **names of the annotators** who can access your annotation task (modify users element)
     - Specify the json file with the **documents** to be annotated, from [prior step](#documents) (modify _data_files_ and _item_properties_ elements)
     - Specify the **html templates and settings** to use in the GUI, from [prior step](#html-templates) (modify _html_template_, _header_file_, _site_file_, _site_dir_, _annotation_task_name_, and _alert_time_each_instance elements_)
@@ -37,7 +37,7 @@ _Coming soon!_
     - Specify where to store **outputs** (modify _user_state_dir_ and _server_name_ elements)
 
 ## Step 2: Launch Potato
-* If you want to run potato on the Blablablab servers, connect to UM’s VPN and login to the server you’re using (I’ll assume curry). See Getting Started in the Blablablab handbook for details.
+* If you want to run potato on the Blablablab servers, connect to UM’s VPN and login to the server you’re using. See [Getting Started](https://docs.google.com/document/d/1ksLeEfZf_a3dX6Qb8Rh1RIU9m2BRzzSbACWlXvA1pPo/edit#heading=h.g9q21hysxnpt) in the Blablablab handbook for details.
     - If you start potato on the servers, all of your annotators will need to be connected to UM’s VPN in order to access your annotation task. 
     - However, the benefit of running the task from the server is that anyone on the UM VPN should be able to access it via the same URL. This is useful if you have multiple annotators.
     - Note: You can also do this on your own personal computer, in which case you don’t need the VPN; however, you’ll only be able to access the annotations from that laptop.
@@ -61,7 +61,7 @@ _Coming soon!_
                 - Towards the bottom of the output, it will give you the port potato is on - in this case, 8000.
 * On any laptop, open your preferred browser (e.g., Chrome) and connect to this port by navigating to the appropriate URL. 
     - On your laptop: `http://localhost:8000`
-    - On the servers: `http://curry.si.umich.edu:8000`
+    - On the servers: `http://server_name.si.umich.edu:8000`
         - Note: You’ll need to be connected to UM’s VPN in order to access potato on the servers. However, the benefit of running the task from the server is that anyone on the UM VPN should be able to access this URL and, if you’ve added their name to the users list, contribute to the annotations. This is useful if you have multiple annotators.
 * Keep your annotation task alive by detaching from the screen by clicking `Ctrl + a then d`. The annotation tool will remain alive (meaning you can return to it via the URL in the prior bullet) as long as the server is running and you haven’t killed the screen.
     - Note: when you detach, it’ll show you the name of the screen — which you’ll use to reconnect to the screen in the future. 
