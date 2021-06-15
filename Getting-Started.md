@@ -31,6 +31,7 @@ _Coming soon!_
     - Note: If you want to copy/rename the `config_single.yaml` file, that’s fine. It’s highlighted everywhere it gets used, so just update the filename in future commands. 
 * Things you’ll need to update (see [table](https://github.com/davidjurgens/potato/wiki/Configuration-Details#config_singleyaml-elements) for details):
     - Add **names of the annotators** who can access your annotation task (modify users element)
+        - Soon: can enter annotators on task setup instead of in the configuration file!
     - Specify the json file with the **documents** to be annotated, from [prior step](#documents) (modify _data_files_ and _item_properties_ elements)
     - Specify the **html templates and settings** to use in the GUI, from [prior step](#html-templates) (modify _html_template_, _header_file_, _site_file_, _site_dir_, _annotation_task_name_, and _alert_time_each_instance elements_)
     - Specify the **codes and keywords** annotators should apply to the data, along with any restrictions on their use (modify _annotation_schemes_, _keyword_highlights_file_, and _annotation_codebook_url_ elements)
@@ -45,8 +46,9 @@ _Coming soon!_
     - Open terminal, login to the server if needed, and type `screen`
     - It may have you read through some terms - press space a few times until you land on an empty page
     - Note: this ensures that you will be able to continue to access the annotation url for as long as you want
+XX SCREENSHOT XX
 * Kick off a session for your annotations, using terminal:
-    - Change directory so you’re in the potato-master folder (wherever you put it when downloading): `cd path_to_folder/potato-master/` 
+    - Change directory so you’re in the potato-master folder (wherever you put it when [downloading](#step-0-download-the-potato-master-folder-from-github)): `cd path_to_folder/potato-master/` 
     - Launch potato: `python3 potato/flask_server.py config/config_single.yaml`
         - Soon changing to: `python -m potato config/config_single.yaml`
     - Possible errors and what to do:
@@ -58,13 +60,15 @@ _Coming soon!_
             - Solution: specify which port to use in your command to launch potato: `python3 potato/flask_server.py config/config_single.yaml -- port 8000`
                 - You can change from 8000 to something else
                 - You may need to try a few port numbers before you find one that’s free; try larger numbers first, since the system usually allocates ports from smallest to largest
-                - Towards the bottom of the output, it will give you the port potato is on - in this case, 8000.
+* Towards the bottom of the output, it will give you the port potato is on - in this case, `8000`.
+XX SCREENSHOT XX
 * On any laptop, open your preferred browser (e.g., Chrome) and connect to this port by navigating to the appropriate URL. 
     - On your laptop: `http://localhost:8000`
     - On the servers: `http://server_name.si.umich.edu:8000`
         - Note: You’ll need to be connected to UM’s VPN in order to access potato on the servers. However, the benefit of running the task from the server is that anyone on the UM VPN should be able to access this URL and, if you’ve added their name to the users list, contribute to the annotations. This is useful if you have multiple annotators.
-* Keep your annotation task alive by detaching from the screen by clicking `Ctrl + a then d`. The annotation tool will remain alive (meaning you can return to it via the URL in the prior bullet) as long as the server is running and you haven’t killed the screen.
+* Keep your annotation task alive by detaching from the screen by clicking `Ctrl + a then d`. The annotation tool will remain alive (meaning you can return to it via the URL in the prior bullet) as long as the server is running and you haven’t [killed the screen](#step-4-end-the-session).
     - Note: when you detach, it’ll show you the name of the screen — which you’ll use to reconnect to the screen in the future. 
+XX SCREENSHOT XX
     - You shouldn’t ever need to return to the screen to keep using potato. However, if you want to reopen the screen, login to the server and type `screen -r name_of_screen`
     - If you’ve forgotten the screen name from the prior step, you can type `screen -x` to see a list of screens you have running.
 
@@ -77,6 +81,8 @@ _Coming soon!_
     - On the servers: `http://curry.si.umich.edu:8000`
          - Note: You’ll need to be connected to UM’s VPN in order to access potato on the servers. However, the benefit of running the task from the server is that anyone on the UM VPN should be able to access this URL and, if you’ve added their name to the users list, contribute to the annotations. This is useful if you have multiple annotators.
 * Enter your first and last name on the first page, when prompted. Remember, only the names you specified in the `config_single.yaml` file will take you to the next page. 
+    - Soon: can enter annotators on task setup instead of in the configuration file!
+XX SCREENSHOT XX
 * XX Coming Soon: list of features, output format
 
 ## Step 4: End the Session
