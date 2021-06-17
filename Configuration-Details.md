@@ -26,7 +26,7 @@ with open(data_file, 'w') as outfile:
 
 # go through each row of your spreadsheet and add the id/text to the json file one at a time
 for i in range(raw_data.shape[0]):
-    item = {"id": int(raw_data[id_key].iloc[i]), 
+    item = {"id": str(raw_data[id_key].iloc[i]), #id should be a string
             "text": raw_data[text_key].iloc[i], 
             "annotations": []}
 with open(data_file, 'a') as outfile:
