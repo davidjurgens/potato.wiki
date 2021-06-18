@@ -1,3 +1,5 @@
+For the purposes of this section, we’ll assume we’re using a `uniqname` to use the `server_name` server, and that you’re running potato on the server’s port `8000`. You should switch out your uniqname and use a different server name (bagel, burger, pizza, taco) and port numbers as needed - all you need to do is change these parts of the commands below accordingly for this to work!
+
 ## Step 0: Download the potato-master folder from Github
 
 * Option 1: Download the folder directly from Github (Code > Download Zip)
