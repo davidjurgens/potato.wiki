@@ -2,7 +2,7 @@ For the purposes of this section, we’ll assume we’re using a `uniqname` to u
 
 ## Script: Put Documents from Spreadsheet into json
 
-Let’s say you have the documents you want to annotate in a csv file. You can use the following python script to turn that csv file into the json file (narratives_for_annotation.json above) that potato will read in for annotation. The parts of the script you’ll need to edit (mostly file paths) are highlighted in pink.
+Let’s say you have the documents you want to annotate in a csv file. You can use the following python script to turn that csv file into the json file (narratives_for_annotation.json above) that potato will read in for annotation. The parts of the script you’ll need to edit (mostly file paths) are highlighted in pink (`path_to_csv_file`, `path_to_potato`, `id`, `text`).
 
 Some notes about the csv file you’re creating:
 * You’ll want each row of your csv file to contain a different document; 
