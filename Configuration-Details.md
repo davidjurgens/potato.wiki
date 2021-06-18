@@ -1,3 +1,5 @@
+For the purposes of this section, we’ll assume we’re using a `uniqname` to use the `server_name` server, and that you’re running potato on the server’s port `8000`. You should switch out your uniqname and use a different server name (bagel, burger, pizza, taco) and port numbers as needed - all you need to do is change these parts of the commands below accordingly for this to work!
+
 ## Script: Put Documents from Spreadsheet into json
 
 Let’s say you have the documents you want to annotate in a csv file. You can use the following python script to turn that csv file into the json file (narratives_for_annotation.json above) that potato will read in for annotation. The parts of the script you’ll need to edit (mostly file paths) are highlighted in pink.
