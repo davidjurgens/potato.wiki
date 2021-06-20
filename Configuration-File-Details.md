@@ -1,70 +1,71 @@
-For the purposes of this section, we’ll assume we’re using a `uniqname` to use the `server_name` server, and that you’re running potato on the server’s port `8000`. You should switch out your uniqname and use a different server name (bagel, burger, pizza, taco) and port numbers as needed - all you need to do is change these parts of the commands below accordingly for this to work!
+Potato is driven by a yaml configuration file. [YAML](https://en.wikipedia.org/wiki/YAML) is a markup language that is _very_ similar to JSON but allows helpful things like comments. If you can write JSON, you can write YAML.
 
-## Script: Put Documents from Spreadsheet into json
 
-Let’s say you have the documents you want to annotate in a csv file. You can use the following python script to turn that csv file into the json file (narratives_for_annotation.json above) that potato will read in for annotation. The parts of the script you’ll need to edit (mostly file paths) are highlighted in pink (`path_to_csv_file`, `path_to_potato`, `id`, `text`).
+## Sample Annotation YAML outline
 
-Some notes about the csv file you’re creating:
-* You’ll want each row of your csv file to contain a different document; 
-* One column should have a unique identifier for the document (e.g., numbers 0 - n)
-* Another column should have the document’s text that annotators will read. 
-* If you’re running this script on the server and your csv file is on your laptop, you can use the `scp` command to move the csv file to the server. 
+Potato's yaml files have a few configuration options. Following is a high-level skeleton of the configuration, which is detailed in parts below.
 
-```` python
-import json
-import pandas as pd
+```
+{
+    "annotation_task_name": "Simple Likert Scale Example",
+    "output_annotation_dir": "annotation_output/simple-likert/",
+    "output_annotation_format": "csv", 
+    "data_files": [ "data/toy-example.json" ],
 
-# read in the csv file containing documents 
-## each row corresponds to a different document to annotate
-## the spreadsheet has at least two columns: one for the document's unique identifier, one for the text of the document
-raw_data = pd.read_csv("path_to_csv_file").fillna('')
-id_key = "id" # name of the column in the spreadsheet contains the unique identifier
-text_key = "text" # name of the column in the spreadsheet that contains the text 
+    "item_properties": { },  # See Below!
 
-# create a new empty file to put your json into
-data_file="/path_to_potato/potato-master/potato/data/narratives_for_annotation.json"
-with open(data_file, 'w') as outfile:
-    pass
+    "user_config": { }, # See Below!
 
-# go through each row of your spreadsheet and add the id/text to the json file one at a time
-for i in range(raw_data.shape[0]):
-    item = {"id": str(raw_data[id_key].iloc[i]), #id should be a string
-            "text": raw_data[text_key].iloc[i], 
-            "annotations": []}
-with open(data_file, 'a') as outfile:
-         json.dump(item, outfile)
-         outfile.write('\n')
-````
+    "annotation_schemes": [  ], # See Below!
 
-## Sample Annotation JSON
-_Coming soon_
+    "html_layout": "templates/examples/plain_layout.html",
+    "base_html_template": "templates/base_template.html",
+    "header_file": "templates/header.html",
 
-## config_single.yaml Elements
+    "alert_time_each_instance": 10000000,
+    "site_dir": "potato/templates/",
+}
+```
+
+The core pieces you as a user will need to pay attention to are `item_properties`, `user_config`, and `annotation_schemes`. If you want to customize the visual layout of your task more, please see `html_layout` option details.
+
+## High-Level Config Elements
+
+**Required Elements**
+| Element | Type | Description |
+| --- | --- | --- |
+|annotation_task_name | (char) |_Coming soon_|
+| user_config | yaml | configuration options for which users are allowed to annotate |
+| data_files | (list, string) | File names containing the documents to annotate |
+| item_properties | (dict) | Specifies which parts of your item to display see [Item Properties](#Item Properties). |
+|output_annotation_dir | directory name | The directory where the annotations will be written |
+|output_annotation_format | str | The format the annotations will be written in |
+|annotation_schemes | (list, dict) | Specific what kind of annotation task(s) you will use. See [Annotation Schemes](#Annotation Scheme Options) below for details |
+|html_template | (char) | The HTML code used to layout your task's annotation |
+|header_file | (char) | HTML code used for custom layout (e.g., javascript and CSS) |
+|base_html_template | (char) | The core HTML UI code that drives the tool. You probably do not need to modify this. |
+|site_dir | (char) | The directory where the fully-render annotation HTML lives |
+
+
+**Optional Elements**
 
 | Element | Type | Description |
 | --- | --- | --- |
-| users | (list, dict) | first and last names of annotators who can access the file (including yourself) + assign each person a unique id -- note that one can only access your annotation task by entering one of the names on this list, so be sure to add anyone whom you want to give access. Sample: `` test`` |
-| data_files | (list, char) | filenames containing the documents to annotate (this is the file you created in the prior step). Sample: XX |
-| item_properties | (dict) | Specify what you called the document unique identifier and text in the json annotation file; default is “id” and “text,” respectively. Sample: XX |
-|html_template | (char) |_Coming soon_|
-|header_file | (char) |_Coming soon_|
-|site_file | (char) |_Coming soon_|
-|site_dir | (char) |_Coming soon_|
-|annotation_task_name | (char) |_Coming soon_|
+|user_state_dir | | |
+|state_update_rate | | |
 |alert_time_each_instance | (int) | After this number of seconds on a document, the page will pop up an alert to annotators. You can think of this as a way to ensure that annotators aren’t unintentionally spending too much time per document. If you want to disable this feature, enter XX.|
-|annotation_schemes | (list, dict) | See [table](#annotation_schemes-options) below for format |
 |annotation_codebook_url | (url) | A link to an external URL (e.g., a Google Doc) that contains the details of the annotation codebook or other supplementary materials for the task. Annotators will be able to access this link from the task page. |
 |keyword_highlights_file | (char) | .csv file with the following format: XX |
-|user_state_dir | | |
-|server_name | | |
-|port | | |
-|output_dir | | |
-|state_update_rate | | |
 
+## Item Properties
 
+TODO
 
+## User Config
 
-## annotation_schemes Options
+TODO
+
+## Annotation Scheme Options
 
 | Element | Type | Description |
 | --- | --- | --- |
