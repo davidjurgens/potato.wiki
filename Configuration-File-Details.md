@@ -27,7 +27,7 @@ Potato's yaml files have a few configuration options. Following is a high-level 
 }
 ```
 
-The core pieces you as a user will need to pay attention to are `item_properties`, `user_config`, and `annotation_schemes`. If you want to customize the visual layout of your task more, please see `html_layout` option details.
+The core pieces you as a user will need to pay attention to are `item_properties`, `user_config`, and `annotation_schemes`. If you want to customize the visual layout of your task more, please see the [HTML Layouts](https://github.com/davidjurgens/potato/wiki/HTML-Layouts) wiki.
 
 ## High-Level Config Elements
 
