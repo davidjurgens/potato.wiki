@@ -132,7 +132,7 @@ XX SCREENSHOT XX
 
 
 
-## Step 3: Annotate Data
+## Step 4: Annotate Data
 * On any laptop, open your preferred browser (e.g., Chrome) navigate to the URL from the prior step. 
     - On your laptop: `http://localhost:8000`
     - On the servers: `http://curry.si.umich.edu:8000`
@@ -142,7 +142,11 @@ XX SCREENSHOT XX
 XX SCREENSHOT XX
 * XX Coming Soon: list of features, output format
 
-## Step 4: End the Session
+## Step 5: Looking at your annotated data
+
+_TBD_
+
+## (Optional) Step 6: Shutting down Potato
 * Once you’re done with the annotations, you can kill the screen, which will kill potato. This is necessary to release the port you were using.
     - Open terminal and login to the server if you are running potato there
     - Type `screen -X -S name_of_screen kill`
