@@ -1,45 +1,100 @@
-For the purposes of this section, we’ll assume we’re using a `uniqname` to use the `server_name` server, and that you’re running potato on the server’s port `8000`. You should switch out your uniqname and use a different server name (bagel, burger, pizza, taco) and port numbers as needed - all you need to do is change these parts of the commands below accordingly for this to work!
+## Step 0: Download Potato
 
-## Step 0: Download the potato-master folder from Github
+`git clone https://github.com/davidjurgens/potato.git`
 
-* Option 1: Download the folder directly from Github (Code > Download Zip)
-XX SCREENSHOT XX
-* Option 2: Use terminal to clone the repository to your system (follow Github’s instructions)
-    - Type `git clone https://github.com/davidjurgens/potato.git`
-    - Unzip the folder and move or copy it to the desired location
-        - You can do this using terminal: 
-            - Move folder (may need more permissions): `mv current_path_to_folder/potato-master/ desired_path_to_folder/`
-            - Copy folder: `cp -r current_path_to_folder/potato-master/ desired_path_to_folder/`
-            - Copy folder from your laptop to the servers: `scp -r current_path_to_folder/potato-master/ uniqname@server_name.si.umich.edu:desired_path_to_folder/`
+## Step 1: Set up your data for annotation
 
-## Step 1: Set up your annotations
+Potato supports json, csv, and tsv files as input. Json input needs to be in jsonlines format (one instance per line). Potato needs two specific things for each item to annotate:
 
-### Documents:
+* Some column/key that can serve as a unique `id` for the instance
+* Some column/key with the text for the instance
 
-* Add a json file with your documents to annotate under `potato-master/potato/data/`. Each element should correspond to one document and have three attributes:
-    - **"id":** unique identifier for the document. _This has to be formatted as a string._ If you’re calling this field something other than "id", specify that under `item_properties > id_key` in the `config_single.yaml` file.
-    - **"text":** document’s text, used in annotation. If you’re calling this field something other than "text", specify that under `item_properties > text_key` in the `config_single.yaml` file.
-        XX SCREENSHOT XX
-    - **"annotations": []** (an empty list); don’t change this
-* If you have these in a spreadsheet, you can use this sample python [script](https://github.com/davidjurgens/potato/wiki/Configuration-Details#script-put-documents-from-spreadsheet-into-json) to turn this into a json file. And here’s a sample document (see the narratives_for_annotation.json file for longer list): XX SCREENSHOT XX
-* You can add multiple json files, if XX
+If you have data already prepared, you do not need to change the column or key names in your input files. 
 
-### HTML Templates:
-_Coming soon!_
+## Step 2: Configure your Potato instance
 
-### Settings:
+Potato is completely driven by a config file that you will design. We've provided an example yaml file with some sensible defaults to get you started. Copy that file and we'll fill it in:
+```
+cd $POTATO_HOME # wherever you've cloned potato
+cp templates/examples/empty-to-copy.yaml myconfig.yaml
+```
 
-* Open and edit the `potato-master/config/config_single.yaml` (I was able to do this using a simple text editor). 
-    - Note: If you want to copy/rename the `config_single.yaml` file, that’s fine. It’s highlighted everywhere it gets used, so just update the filename in future commands. 
-* Things you’ll need to update (see [table](https://github.com/davidjurgens/potato/wiki/Configuration-Details#config_singleyaml-elements) for details):
-    - Add **names of the annotators** who can access your annotation task (modify users element)
-        - Soon: can enter annotators on task setup instead of in the configuration file!
-    - Specify the json file with the **documents** to be annotated, from [prior step](#documents) (modify _data_files_ and _item_properties_ elements)
-    - Specify the **html templates and settings** to use in the GUI, from [prior step](#html-templates) (modify _html_template_, _header_file_, _site_file_, _site_dir_, _annotation_task_name_, and _alert_time_each_instance elements_)
-    - Specify the **codes and keywords** annotators should apply to the data, along with any restrictions on their use (modify _annotation_schemes_, _keyword_highlights_file_, and _annotation_codebook_url_ elements)
-    - Specify where to store **outputs** (modify _user_state_dir_ and _server_name_ elements)
+There are many configuration options (described on the [Configuration File](https://github.com/davidjurgens/potato/wiki/Configuration-File-Details) wiki) but we'll go through the minimum needed to get up and running.
 
-## Step 2: Launch Potato
+### Specify your data
+
+In your `config.yaml` file, under `item_properties`, you will specify which column or keys in the input file match your file. For example, if annotating Twitter messages from the [streaming API](https://developer.twitter.com/en/docs/tutorials/consuming-streaming-data) (one JSON tweet per line), our config file might have the following
+
+```
+"item_properties": {
+   "id_key": "id_str",
+   "text_key": "text",
+}
+```
+
+Note that the `id_key` value _must_ be a string (e.g., you can't use `int` values as ids).
+
+Once you have your data specified, update the `data_files` field in your `config.yaml` to contain the file(s) with your data. For example, our config might have:
+```
+"data_files": [
+    "my-data/tweets-from-tues.json",
+    "some-other-data/bonus-data/tweets-from-mon.tsv"
+],
+```
+
+All data files need to have the same keys for their `id` and `text`, but you can mix formats (e.g., json/tsv).
+
+### (Optional) Choose a custom HTML template
+
+If you're just aiming to annotate a piece of text with a single scale (or maybe 2?) you don't need to edit anything here or change the config file from its default:
+```
+    "html_layout": "templates/examples/plain_layout.html",
+```
+
+The default setting will use `plain-layout.html` which places the item's text at the top and the annotation task below. this will look fine for most simple tasks.
+
+If you need to get fancier, see the [HTML Layout](https://github.com/davidjurgens/potato/wiki/HTML-Layouts) guide for how to customize the visual appearance of your task. This will let you move around elements and add more custom non-annotation content to the display or include more complex designs like annotate pairs of items.
+
+### Set up your annotation task
+
+Potato supports annotating text with one or more different annotation types, e.g., likert scales, multiple choice, or best-worst scaling. In your config file, you'll specify which kind of annotation task(s) you want to use. Specically, you'll set the `annotation_schemes` field in `myconfig.yaml`, which holds the list of all the ways in which you're annotating data. Each annotation scheme is a yaml object that specifies a type of annotation. For example, let's say we wanted to annotate our tweets for offensiveness using a Likert scale. Our `config.yaml` file might look like this:
+```
+        {
+            "annotation_type": "likert",
+
+            # This name gets used in reporting the annotation results
+            "name": "offensiveness",
+
+            # This text is shown to the user and can be a longer statement
+            "description": "How offensive is this message?",
+
+            # The min and max labels are text shown at each end of the scale
+            "min_label": "Inoffensive",
+            "max_label": "Very Offensive",
+
+            # How many scale points to show
+            "size": 5,
+
+            # This will bind keys [1:size] to our scale responses.
+            "sequential_key_binding": True,
+        }       
+```
+
+There are many supported annotation types and the [Annotation Schema](https://github.com/davidjurgens/potato/wiki/Annotation-Schema) wiki describes the different types and options for each.
+
+### Choose an Output directory and format
+
+Potato will generate aggregate annotations into a single file, as well as keep track of per-annotator annotations and state (e.g., which order they saw items) in separate directories. You should specify the output directory using the `output_annotation_dir` field. If you copied over the example, this will have a filled-in value, which you'll want to overwrite.
+
+Potato supports multiple output formats. You can choose one using the `output_annotation_format` field. If we wanted to store our tweet-sentiment annotations in a csv format, our `myconfig.yaml` file would have the following:
+
+```
+    "output_annotation_format": "csv", 
+```
+
+This output file will have one row for each annotation, including the annotator's username (i.e., their email), the instance `id`, the values for each annotation scheme used in the task. In delimited format, each scheme's `name` will be a column; in json formats, the `name` and value will be a key/value in the json object.
+
+## Step 3: Launch Potato
 * If you want to run potato on the Blablablab servers, connect to UM’s VPN and login to the server you’re using. See [Getting Started](https://docs.google.com/document/d/1ksLeEfZf_a3dX6Qb8Rh1RIU9m2BRzzSbACWlXvA1pPo/edit#heading=h.g9q21hysxnpt) in the Blablablab handbook for details.
     - If you start potato on the servers, all of your annotators will need to be connected to UM’s VPN in order to access your annotation task. 
     - However, the benefit of running the task from the server is that anyone on the UM VPN should be able to access it via the same URL. This is useful if you have multiple annotators.
