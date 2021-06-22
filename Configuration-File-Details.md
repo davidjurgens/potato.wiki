@@ -15,6 +15,7 @@ Potato's yaml files have a few configuration options. Following is a high-level 
     "item_properties": { },  # See Below!
 
     "user_config": { }, # See Below!
+    "user_config_path": "potato/user_config.json",
 
     "annotation_schemes": [  ], # See Below!
 
